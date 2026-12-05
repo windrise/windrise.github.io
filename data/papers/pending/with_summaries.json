@@ -3,40 +3,38 @@
   "total_papers": 10,
   "papers": [
     {
-      "id": "2612.04098v1",
-      "title": "U-MVP: Encode Locally, Decode Globally for Feed-Forward 3D Gaussian Splatting",
+      "id": "2612.06248v1",
+      "title": "Dr. SAM3: Towards Generalizable Text-Prompted 3D Medical Segmentation",
       "authors": [
-        "Seungkwon Yang",
-        "Gyeongjin Kang",
-        "Hwasik Jeong",
-        "Byeongjin Kang",
-        "Hyeongbhin Cho",
-        "Eunbyung Park"
+        "Sangwoo Youn",
+        "Xiaoke Huang",
+        "Joonhyuk Seo",
+        "Fei Xia",
+        "Alvaro A. Cardenas",
+        "Yuyin Zhou"
       ],
-      "abstract": "Multi-view transformers for feed-forward 3D reconstruction must jointly solve two tasks. They need to extract precise per-view features and reason about cross-view geometric correspondences. Existing architectures distribute cross-view attention across the network without distinguishing the roles of individual layers, leaving each layer to handle both objectives together. We revisit this design through a layer-wise probing analysis of feed-forward geometry transformers and observe that trained models tend to divide these two roles across layers. Early layers tend to specialize in per-frame feature extraction, while spatial cognition and cross-view reasoning emerge predominantly in later layers. This suggests that separating the two roles across the network can allocate compute more effectively. Building on this observation, we propose U-MVP, a U-shaped multi-view transformer for feed-forward 3D Gaussian Splatting that reflects this structure in the architecture itself. The encoder applies frame-wise attention to preserve per-view detail, the decoder introduces multi-view attention for cross-view geometric reasoning, and skip connections fuse the two streams so that appearance and geometry are recombined at decoding time. To scale to dense view regimes, we replace several global interaction blocks at the bottleneck with a grouping and swapping scheme that preserves cross-view information flow at lower cost. U-MVP performs competitively with feed-forward and optimization-based baselines across a wide range of view settings, generalizes to unseen datasets, and achieves strong results on 3D reconstruction and novel view synthesis. Project page: https://yang-gwon2.github.io/UMVP/",
-      "published": "2026-12-02",
-      "updated": "2026-12-02",
+      "abstract": "Text-prompted medical segmentation offers a simple interface: name a target and obtain its mask. However, even strong benchmark accuracy does not guarantee transfer: existing models, including medical adaptations of SAM3, degrade on external datasets or when computed tomography (CT) scans are preprocessed differently. We introduce Dr. SAM3, which adapts SAM3 to medical volumes by changing only its training and inference, not its architecture: training is rebalanced toward under-represented modalities and rare targets, and the model segments each slice independently or adds mask propagation between slices. On MedSegFM, the public five-modality benchmark used for training, the slice-wise model leads the evaluated models using public medical training data, with 77.8 mean semantic Dice and 40.5 mean instance F1. Without further fine-tuning, it attains the highest Dice among all evaluated text-prompted models on external CT and magnetic resonance datasets, and it segments organs in positron emission tomography, where training provides labels only for lesions, far more accurately than every baseline. Its accuracy changes by only 2.1 Dice points across three CT intensity conversions, whereas baselines adapted on the same data lose up to 37.0.",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
       "categories": [
         "cs.CV"
       ],
       "primary_category": "cs.CV",
       "links": {
-        "paper": "http://arxiv.org/abs/2612.04098v1",
-        "pdf": "https://arxiv.org/pdf/2612.04098v1"
+        "paper": "http://arxiv.org/abs/2612.06248v1",
+        "pdf": "https://arxiv.org/pdf/2612.06248v1"
       },
-      "arxiv_id": "2612.04098v1",
-      "comment": "Accepted to NeurIPS 2026. Project page: https://yang-gwon2.github.io/UMVP/",
+      "arxiv_id": "2612.06248v1",
+      "comment": "24 pages, 13 figures. Project page: https://ucsc-vlaa.github.io/Dr.SAM3",
       "journal_ref": "",
       "has_code": true,
-      "relevance_score": 4.7652542372881355,
+      "relevance_score": 4.103389830508474,
       "score_breakdown": {
-        "total_score": 4.77,
+        "total_score": 4.1,
         "field_match": {
-          "score": 2.29,
+          "score": 0.51,
           "matches": [
-            "3d gaussian",
-            "gaussian splatting",
-            "3d reconstruction"
+            "segmentation"
           ],
           "weight": 0.4
         },
@@ -55,59 +53,59 @@
           "weight": 0.1
         },
         "practicality": {
-          "score": 5.5,
+          "score": 6.0,
           "weight": 0.1
         }
       },
       "ai_summaries": {
-        "short": "Multi-view transformers for feed-forward 3D reconstruction must jointly solve two tasks. They need to extract precise per-view features and reason about cross-view geometric correspondences. Existing architectures distribute cross-view attention across the network without distinguishing the roles of individual layers, leaving each layer to handle both objectives together. We revisit this design th...",
+        "short": "Text-prompted medical segmentation offers a simple interface: name a target and obtain its mask. However, even strong benchmark accuracy does not guarantee transfer: existing models, including medical adaptations of SAM3, degrade on external datasets or when computed tomography (CT) scans are preprocessed differently. We introduce Dr. SAM3, which adapts SAM3 to medical volumes by changing only its...",
         "key_contributions": [
-          "Multi-view transformers for feed-forward 3D reconstruction must jointly solve two tasks.",
-          "They need to extract precise per-view features and reason about cross-view geometric correspondences.",
-          "Existing architectures distribute cross-view attention across the network without distinguishing the roles of individual layers, leaving each layer to handle both objectives together."
+          "Text-prompted medical segmentation offers a simple interface: name a target and obtain its mask.",
+          "However, even strong benchmark accuracy does not guarantee transfer: existing models, including medical adaptations of SAM3, degrade on external datasets or when computed tomography (CT) scans are preprocessed differently.",
+          "We introduce Dr."
         ],
         "provider": "gemini"
       }
     },
     {
-      "id": "2612.04336v1",
-      "title": "Inferring cognitive profiles with cognition-conditioned deep inverse planning",
+      "id": "2612.06255v1",
+      "title": "Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes",
       "authors": [
-        "Sounak Banerjee",
-        "Deepak Edakkattil Gopinath",
-        "Bonnie Yang",
-        "Emily Sumner",
-        "Guy Rosman",
-        "Eugene Vinitsky",
-        "Mark K Ho"
+        "Gaia Borghi",
+        "João Carlos Virgolino Soares",
+        "Claudio Semini"
       ],
-      "abstract": "Bounded rationality proposes that humans think and act as best they can given limited cognitive resources. For example, to solve complex problems, people routinely engage in subtasking, in which they chain together solutions to simpler subtasks. But the boundedly rational solution to a task depends on a person's cognitive profile, the individual factors that determine what they find rewarding or cognitively effortful. This makes it hard to use bounded rationality to analyze human behavior in naturalistic tasks, as it requires computing optimal solutions under many different candidate profiles. Our method, cognition-conditioned deep inverse planning (CCDIP), addresses this by training a single hierarchical policy that takes cognitive parameters as input and yields tractable action likelihoods. By inverting this forward model, we can then recover people's subtasking strategies and cognitive profiles from their behavior. In simulation, CCDIP recovers parameters of agents with known profiles. On a new dataset of participants performing a driving task (N = 39, ~345,000 timesteps), CCDIP shows that attentional factors are needed to explain behavior and reveals stable individual differences in cognitive parameters. CCDIP thus offers a route to theory-driven, interpretable cognitive modeling in naturalistic tasks where traditional approaches do not scale.",
-      "published": "2026-12-02",
-      "updated": "2026-12-02",
+      "abstract": "Despite its ability to generate photorealistic scene reconstructions, 3D Gaussian Splatting (3DGS) SLAM still faces challenges in reliable camera tracking in scenes with limited texture or poor geometric structure. Recent approaches address degeneracies through Hessian analysis and additional constraints. However, the Hessian reflects how strongly measurements constrain the solution, not necessarily how reliable those constraints are, and may become overconfident when residuals share common errors. We propose CR-GS SLAM, a joint tracker that estimates the camera pose through a Gauss-Newton optimization over robust G-ICP residuals, a map-to-frame photometric term, and a constant-velocity motion prior. Instead of trusting each term's Hessian, we correct its information using a cluster-robust sandwich estimator over image tiles, reducing confidence along directions affected by correlated residuals. Errors shared by the whole frame, which may escape tile statistics, are addressed through innovation tests between the registration estimates and the motion prior. As a result, each source of information contributes constraints according to its estimated directional reliability. Experiments on TUM RGB-D and OpenLORIS datasets show lower ATE RMSE in structureless and self-similar environments compared with several state-of-the-art methods. On OpenLORIS corridors, our method achieves the lowest error among the evaluated methods, with up to 69% reduction compared with GS-ICP SLAM, and 21% compared with Spectral GS-SLAM. The corrected information also reduces the average normalized estimation error squared (ANEES) by approximately a factor of 2.3, while running at 27 FPS on a laptop GPU.",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
       "categories": [
-        "cs.AI",
-        "cs.HC"
+        "cs.CV",
+        "cs.RO"
       ],
-      "primary_category": "cs.AI",
+      "primary_category": "cs.CV",
       "links": {
-        "paper": "http://arxiv.org/abs/2612.04336v1",
-        "pdf": "https://arxiv.org/pdf/2612.04336v1"
+        "paper": "http://arxiv.org/abs/2612.06255v1",
+        "pdf": "https://arxiv.org/pdf/2612.06255v1"
       },
-      "arxiv_id": "2612.04336v1",
-      "comment": "Under review at ICLR 2027",
+      "arxiv_id": "2612.06255v1",
+      "comment": "",
       "journal_ref": "",
       "has_code": false,
-      "relevance_score": 4.3999999999999995,
+      "relevance_score": 4.03135593220339,
       "score_breakdown": {
-        "total_score": 4.4,
+        "total_score": 4.03,
         "field_match": {
-          "score": 0.0,
-          "matches": [],
+          "score": 2.2,
+          "matches": [
+            "3d gaussian",
+            "gaussian splatting",
+            "registration"
+          ],
           "weight": 0.4
         },
         "venue_quality": {
-          "score": 10,
-          "venue": "ICLR",
+          "score": 5.0,
+          "venue": null,
           "weight": 0.25
         },
         "citation_potential": {
@@ -125,44 +123,55 @@
         }
       },
       "ai_summaries": {
-        "short": "Bounded rationality proposes that humans think and act as best they can given limited cognitive resources. For example, to solve complex problems, people routinely engage in subtasking, in which they chain together solutions to simpler subtasks. But the boundedly rational solution to a task depends on a person's cognitive profile, the individual factors that determine what they find rewarding or c...",
+        "short": "Despite its ability to generate photorealistic scene reconstructions, 3D Gaussian Splatting (3DGS) SLAM still faces challenges in reliable camera tracking in scenes with limited texture or poor geometric structure. Recent approaches address degeneracies through Hessian analysis and additional constraints. However, the Hessian reflects how strongly measurements constrain the solution, not necessari...",
         "key_contributions": [
-          "Bounded rationality proposes that humans think and act as best they can given limited cognitive resources.",
-          "For example, to solve complex problems, people routinely engage in subtasking, in which they chain together solutions to simpler subtasks.",
-          "But the boundedly rational solution to a task depends on a person's cognitive profile, the individual factors that determine what they find rewarding or cognitively effortful."
+          "Despite its ability to generate photorealistic scene reconstructions, 3D Gaussian Splatting (3DGS) SLAM still faces challenges in reliable camera tracking in scenes with limited texture or poor geometric structure.",
+          "Recent approaches address degeneracies through Hessian analysis and additional constraints.",
+          "However, the Hessian reflects how strongly measurements constrain the solution, not necessarily how reliable those constraints are, and may become overconfident when residuals share common errors."
         ],
         "provider": "gemini"
       }
     },
     {
-      "id": "2612.04102v1",
-      "title": "Closer from Afar: Tackling Texture Smearing in Realistic Portrait Restoration",
+      "id": "2612.06322v1",
+      "title": "Agentic Geometric Perception",
       "authors": [
-        "Jue Gong",
-        "Zihan Zhou",
-        "Kaidi Chen",
-        "Jingkai Wang",
-        "Zheng Chen",
-        "Yulun Zhang"
+        "Seokju Cho",
+        "Chan Hee Song",
+        "Abhishek Badki",
+        "Hang Su",
+        "Bowen Wen",
+        "Ryo Hachiuma",
+        "Byung-Kwan Lee",
+        "Siyi Chen",
+        "Valts Blukis",
+        "Chiao-An Yang",
+        "Sifei Liu",
+        "Stan Birchfield",
+        "Jan Kautz",
+        "Seungryong Kim",
+        "Yu-Chiang Frank Wang",
+        "Min-Hung Chen"
       ],
-      "abstract": "To improve visual quality, degraded face images often undergo restoration before reaching users. These operations can reduce visible noise and blur but may leave missing details or introduce texture smearing and artifacts, particularly in smartphone photography with high-magnification digital zoom. Conventional degradation pipelines lack explicit modeling of these restoration-induced effects. To address this gap, we propose CloserFace, a one-step diffusion framework for real-world blind face restoration, trained with restoration-augmented degradations. To reduce information loss in visual prompts, we design dual-granularity visual guidance (DGVG). Global prompts provide facial structure and appearance cues, while local patch prompts preserve fine-grained information for texture reconstruction. An additive reference-conditioning design enables a shared backbone to support restoration with and without references through lightweight routing. We develop a controlled smartphone telephoto acquisition protocol to construct AfarFace, a paired test set under practical imaging and on-device processing conditions. Experiments demonstrate state-of-the-art (SOTA) quantitative performance and superior visual quality on existing benchmarks and AfarFace. CloserFace recovers realistic facial details in distant portraits and real-world degraded images. The code and model will be released at https://github.com/gobunu/CloserFace.",
-      "published": "2026-12-02",
-      "updated": "2026-12-02",
+      "abstract": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D structure and motion from visual observations, where images and videos captured in the wild may require different sources of evidence and reasoning strategies. Existing methods, whether feed-forward, optimization-based, or their combination, follow inference procedures designed in advance, limiting their ability to handle unexpected inputs and to correct errors. We introduce Agentic Geometric Perception, a formulation in which an agent uses test-time computation to search over the inference procedure itself. We instantiate this formulation with an off-the-shelf coding agent that, given images or video, a natural language task description, and existing methods as tools, writes and executes a program tailored to each sample without task-specific training. Across 12 tasks spanning camera and object pose estimation, point tracking, and view synthesis, this minimal instantiation outperforms the strongest existing method in 15 of 16 benchmark settings, with accuracy improvements of up to 5.8x. Beyond improving accuracy, the programs constructed by the agent reveal useful combinations of information and geometric reasoning, suggesting directions for future geometric perception methods.",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
       "categories": [
-        "cs.CV"
+        "cs.CV",
+        "cs.AI"
       ],
       "primary_category": "cs.CV",
       "links": {
-        "paper": "http://arxiv.org/abs/2612.04102v1",
-        "pdf": "https://arxiv.org/pdf/2612.04102v1"
+        "paper": "http://arxiv.org/abs/2612.06322v1",
+        "pdf": "https://arxiv.org/pdf/2612.06322v1"
       },
-      "arxiv_id": "2612.04102v1",
-      "comment": "10 pages, 7 figures. The code and model will be available at https://github.com/gobunu/CloserFace",
+      "arxiv_id": "2612.06322v1",
+      "comment": "Project page: https://agentic-geometric-perception.github.io",
       "journal_ref": "",
       "has_code": true,
-      "relevance_score": 4.25,
+      "relevance_score": 4.0,
       "score_breakdown": {
-        "total_score": 4.25,
+        "total_score": 4.0,
         "field_match": {
           "score": 0.0,
           "matches": [],
@@ -174,7 +183,7 @@
           "weight": 0.25
         },
         "citation_potential": {
-          "score": 9.0,
+          "score": 8.0,
           "weight": 0.15
         },
         "code_availability": {
@@ -183,52 +192,115 @@
           "weight": 0.1
         },
         "practicality": {
-          "score": 6.5,
+          "score": 5.5,
           "weight": 0.1
         }
       },
       "ai_summaries": {
-        "short": "To improve visual quality, degraded face images often undergo restoration before reaching users. These operations can reduce visible noise and blur but may leave missing details or introduce texture smearing and artifacts, particularly in smartphone photography with high-magnification digital zoom. Conventional degradation pipelines lack explicit modeling of these restoration-induced effects. To a...",
+        "short": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D structure and motion from visual observations, where images and videos captured in the wild may require different sources of evidence and r...",
         "key_contributions": [
-          "To improve visual quality, degraded face images often undergo restoration before reaching users.",
-          "These operations can reduce visible noise and blur but may leave missing details or introduce texture smearing and artifacts, particularly in smartphone photography with high-magnification digital zoom.",
-          "Conventional degradation pipelines lack explicit modeling of these restoration-induced effects."
+          "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure.",
+          "We explore this capability in geometric perception, the recovery of 3D structure and motion from visual observations, where images and videos captured in the wild may require different sources of evidence and reasoning strategies.",
+          "Existing methods, whether feed-forward, optimization-based, or their combination, follow inference procedures designed in advance, limiting their ability to handle unexpected inputs and to correct errors."
         ],
         "provider": "gemini"
       }
     },
     {
-      "id": "2612.04356v1",
-      "title": "LoP3R: Long Sequence Panoramic 3D Reconstruction",
+      "id": "2612.06207v1",
+      "title": "Diffusion-Based View Synthesis Revisited",
       "authors": [
-        "Mungyeom Kim",
-        "Jahyeok Koo",
-        "Jongmin Lee",
-        "Honggyu An",
-        "Minkyeong Jeon",
-        "Jaeyeong Kim",
-        "Wonjun Seong",
-        "Hyeongbok Kim",
-        "Seungryong Kim"
+        "Jian Zhang",
+        "Bangya Liu",
+        "Nuo Chen",
+        "Hao Wang",
+        "Sisong Bei",
+        "Xinyu Gong",
+        "Gordon Wetzstein",
+        "Yipeng Wang",
+        "Zhiwen Fan"
       ],
-      "abstract": "Panoramic cameras capture the full $360^\\circ$ surroundings in a single shot, allowing large environments to be scanned efficiently as long panoramic sequences. Existing methods reconstruct such sequences by projecting each panorama into perspective views and processing them in short chunks with feed-forward geometry transformers. However, they either ignore the fact that views from the same panorama share an optical center and have fixed relative rotations, or exploit it only before optimization, leaving the poses within each chunk unrefined. We propose LoP3R, which incorporates this panoramic structure into global optimization. Its panoramic pose graph represents each panorama as a single node from which the perspective view poses are derived through fixed rotations, so that the structure holds by construction, while the per-view motion estimates serve as edges that jointly refine camera motion. Experiments on multiple benchmarks show that LoP3R achieves state-of-the-art accuracy with high computational efficiency and consistent gains across reconstruction backbones.",
-      "published": "2026-12-02",
-      "updated": "2026-12-02",
+      "abstract": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "categories": [
+        "cs.CV",
+        "cs.GR",
+        "cs.LG",
+        "cs.RO"
+      ],
+      "primary_category": "cs.CV",
+      "links": {
+        "paper": "http://arxiv.org/abs/2612.06207v1",
+        "pdf": "https://arxiv.org/pdf/2612.06207v1"
+      },
+      "arxiv_id": "2612.06207v1",
+      "comment": "Project page: https://phai-lab.github.io/ViewNext/",
+      "journal_ref": "",
+      "has_code": true,
+      "relevance_score": 4.0,
+      "score_breakdown": {
+        "total_score": 4.0,
+        "field_match": {
+          "score": 0.0,
+          "matches": [],
+          "weight": 0.4
+        },
+        "venue_quality": {
+          "score": 5.0,
+          "venue": null,
+          "weight": 0.25
+        },
+        "citation_potential": {
+          "score": 8.0,
+          "weight": 0.15
+        },
+        "code_availability": {
+          "score": 10.0,
+          "has_code": true,
+          "weight": 0.1
+        },
+        "practicality": {
+          "score": 5.5,
+          "weight": 0.1
+        }
+      },
+      "ai_summaries": {
+        "short": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what...",
+        "key_contributions": [
+          "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations.",
+          "In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks.",
+          "Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control."
+        ],
+        "provider": "gemini"
+      }
+    },
+    {
+      "id": "2612.06201v1",
+      "title": "RealRecon: Learning 3D Reconstruction on Real-World Data",
+      "authors": [
+        "Nicolas von Lützow",
+        "Katharina Schmid",
+        "Matthias Nießner"
+      ],
+      "abstract": "3D generative models reconstruct complete and detailed geometry from a handful of images, yet they learn almost exclusively from synthetic data, since real-world captures are incomplete and cannot trivially serve as targets for denoising-based training. We present RealRecon, which facilitates training a scene-level generative 3D reconstruction model on real-world data. A teacher trained on synthetic scenes with simulated scans completes real-world scans. A student is then trained on the completed scenes for 3D reconstruction from posed images, exposing it to real-world images and geometry. RealRecon outperforms state-of-the-art baselines for scene reconstruction on real-world datasets, and its teacher those for scan completion. For appearance, a single texture model generates physically based materials together with an RGB texture that bakes the lighting of the capture. Unlike materials, this texture can be supervised from real images, so that appearance is trained on real-world data too, and it matches the captures more closely than relit materials.",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
       "categories": [
         "cs.CV"
       ],
       "primary_category": "cs.CV",
       "links": {
-        "paper": "http://arxiv.org/abs/2612.04356v1",
-        "pdf": "https://arxiv.org/pdf/2612.04356v1"
+        "paper": "http://arxiv.org/abs/2612.06201v1",
+        "pdf": "https://arxiv.org/pdf/2612.06201v1"
       },
-      "arxiv_id": "2612.04356v1",
-      "comment": "Project page: https://cvlab-kaist.github.io/LoP3R/",
+      "arxiv_id": "2612.06201v1",
+      "comment": "Project page: https://nicolasvonluetzow.github.io/RealRecon/ - Project video: https://youtu.be/1VNctDxPT3s",
       "journal_ref": "",
       "has_code": true,
-      "relevance_score": 4.237288135593221,
+      "relevance_score": 3.98728813559322,
       "score_breakdown": {
-        "total_score": 4.24,
+        "total_score": 3.99,
         "field_match": {
           "score": 0.59,
           "matches": [
@@ -242,7 +314,7 @@
           "weight": 0.25
         },
         "citation_potential": {
-          "score": 8.0,
+          "score": 6.0,
           "weight": 0.15
         },
         "code_availability": {
@@ -251,243 +323,46 @@
           "weight": 0.1
         },
         "practicality": {
-          "score": 5.5,
+          "score": 6.0,
           "weight": 0.1
         }
       },
       "ai_summaries": {
-        "short": "Panoramic cameras capture the full $360^\\circ$ surroundings in a single shot, allowing large environments to be scanned efficiently as long panoramic sequences. Existing methods reconstruct such sequences by projecting each panorama into perspective views and processing them in short chunks with feed-forward geometry transformers. However, they either ignore the fact that views from the same panor...",
+        "short": "3D generative models reconstruct complete and detailed geometry from a handful of images, yet they learn almost exclusively from synthetic data, since real-world captures are incomplete and cannot trivially serve as targets for denoising-based training. We present RealRecon, which facilitates training a scene-level generative 3D reconstruction model on real-world data. A teacher trained on synthet...",
         "key_contributions": [
-          "Panoramic cameras capture the full $360^\\circ$ surroundings in a single shot, allowing large environments to be scanned efficiently as long panoramic sequences.",
-          "Existing methods reconstruct such sequences by projecting each panorama into perspective views and processing them in short chunks with feed-forward geometry transformers.",
-          "However, they either ignore the fact that views from the same panorama share an optical center and have fixed relative rotations, or exploit it only before optimization, leaving the poses within each chunk unrefined."
+          "3D generative models reconstruct complete and detailed geometry from a handful of images, yet they learn almost exclusively from synthetic data, since real-world captures are incomplete and cannot trivially serve as targets for denoising-based training.",
+          "We present RealRecon, which facilitates training a scene-level generative 3D reconstruction model on real-world data.",
+          "A teacher trained on synthetic scenes with simulated scans completes real-world scans."
         ],
         "provider": "gemini"
       }
     },
     {
-      "id": "2612.04159v1",
-      "title": "Probabilistic Robustness Certificates against Adversarial Attacks",
+      "id": "2612.06298v1",
+      "title": "DDMD-V: Distilling Uniform Discrete Diffusion Models into a One-Step Video Generator",
       "authors": [
-        "Sara Taheri",
-        "Majid Zamani"
+        "Jinbin Bai",
+        "Yuanzhi Zhu",
+        "Zheng Lu",
+        "Aosong Feng",
+        "Zijian Zhou",
+        "Jason Li",
+        "Ming-Hsuan Yang"
       ],
-      "abstract": "The growing use of machine learning in safety-critical settings heightens vulnerability to adversarial attacks. Existing defense mechanisms typically either lack formal guarantees or depend on restrictive assumptions about the model family, the threat model, or the perturbation budget, and many only offer point-wise certification. Importantly, they often overlook the inherent stochasticity of modern training pipelines, which undermines their practical reliability. We introduce a probabilistic framework that views gradient-based training as a discrete-time stochastic dynamical system and formulates adversarial robustness as a safety verification task. Leveraging barrier certificates (BCs), we derive sufficient conditions to probabilistically certify a robust radius against worst-case $\\ell_p$-bounded perturbation, guaranteeing that the final model parameters remain within a safe set. For tractable computation, we represent BCs with neural networks and obtain probably approximately correct (PAC) guarantees through a scenario convex problem. Our method identifies the largest certified radius for which the trained model is probabilistically accurate with a specified confidence level. Experiments on MNIST, SVHN, and CIFAR-10 show that our framework offers formal robustness guarantees under stochastic training, while being model-agnostic and not requiring prior knowledge of the attack strategy.",
-      "published": "2026-12-02",
-      "updated": "2026-12-02",
+      "abstract": "Discrete diffusion has emerged as a competitive paradigm for visual generation, yet high-quality generation still relies on repeated refinement steps, limiting its use in low-latency interactive video generation. Compressing this process into a single forward pass is particularly challenging for video, where tens of thousands of categorical variables must jointly establish coherent spatial structure and temporal dynamics without subsequent correction. In this work, we present DDMD-V, to our knowledge the first one-step distillation framework for uniform discrete diffusion video generation. DDMD-V extends on-policy distribution matching to the uniform discrete diffusion setting, using student-induced intermediate states along the teacher's metric-dependent corruption path. To complement token-level distribution matching, we further introduce spatiotemporal adversarial regularization in the FSQ embedding space, providing a learned signal over multi-token spatial and temporal configurations. Distilled from URSA-1.7B, our student Mei generates a 49-frame $320\\times512$ video comprising 33,280 discrete tokens in a single network forward pass. It achieves a VBench Total of 82.25 compared with 81.75 for the 50-step teacher, while reducing the number of function evaluations (NFEs) from 100 to one when counting the teacher's conditional and unconditional guidance branches. With BF16 inference, Mei reaches a generation throughput of more than 50 video frames per second on a single H200 GPU. These results demonstrate that a strong discrete video diffusion model can be distilled into a one-step generator with comparable performance, providing a promising path toward low-latency generative video models.",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
       "categories": [
-        "cs.LG"
+        "cs.LG",
+        "cs.CV"
       ],
       "primary_category": "cs.LG",
       "links": {
-        "paper": "http://arxiv.org/abs/2612.04159v1",
-        "pdf": "https://arxiv.org/pdf/2612.04159v1"
+        "paper": "http://arxiv.org/abs/2612.06298v1",
+        "pdf": "https://arxiv.org/pdf/2612.06298v1"
       },
-      "arxiv_id": "2612.04159v1",
-      "comment": "Published at the 43rd International Conference on Machine Learning (ICML 2026). Official proceedings version: https://proceedings.mlr.press/v306/taheri26b.html",
-      "journal_ref": "Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306:118037-118055, 2026",
-      "has_code": false,
-      "relevance_score": 4.1,
-      "score_breakdown": {
-        "total_score": 4.1,
-        "field_match": {
-          "score": 0.0,
-          "matches": [],
-          "weight": 0.4
-        },
-        "venue_quality": {
-          "score": 10,
-          "venue": "ICML",
-          "weight": 0.25
-        },
-        "citation_potential": {
-          "score": 5.0,
-          "weight": 0.15
-        },
-        "code_availability": {
-          "score": 3.0,
-          "has_code": false,
-          "weight": 0.1
-        },
-        "practicality": {
-          "score": 5.5,
-          "weight": 0.1
-        }
-      },
-      "ai_summaries": {
-        "short": "The growing use of machine learning in safety-critical settings heightens vulnerability to adversarial attacks. Existing defense mechanisms typically either lack formal guarantees or depend on restrictive assumptions about the model family, the threat model, or the perturbation budget, and many only offer point-wise certification. Importantly, they often overlook the inherent stochasticity of mode...",
-        "key_contributions": [
-          "The growing use of machine learning in safety-critical settings heightens vulnerability to adversarial attacks.",
-          "Existing defense mechanisms typically either lack formal guarantees or depend on restrictive assumptions about the model family, the threat model, or the perturbation budget, and many only offer point-wise certification.",
-          "Importantly, they often overlook the inherent stochasticity of modern training pipelines, which undermines their practical reliability."
-        ],
-        "provider": "gemini"
-      }
-    },
-    {
-      "id": "2612.04204v1",
-      "title": "CORO-V: Consistent Orientations of Multiple Objects in Video",
-      "authors": [
-        "Taha Koleilat",
-        "Alborz Rezazadeh Sereshkeh",
-        "Srinivas Parthasarathy",
-        "Sowndarya Sundar",
-        "Bryan A. Plummer",
-        "Kah Kuen Fu",
-        "Jim Thomas",
-        "Ahmed Abdelreheem"
-      ],
-      "abstract": "The orientations of objects in a video are not independent: the surrounding scene and the other objects provide cues about an object's orientation, and the way it changes over time provides another. Current orientation foundation models use neither cue: they estimate each object from a crop and relate at most two of its views. We introduce CORO-V (Consistent ORientations of Objects in Video), a model for multi-object orientation estimation in video that exploits both cues. Given object boxes and tracks, CORO-V decodes all objects of a frame from one shared encoding and learns to infer each object from the rest of the scene. It also predicts how each object rotates between frames, supervised by aligning its 3D points. It then selects, along each track, the orientations that agree with these rotations. To train CORO-V, we build CORO-58K, which brings existing datasets and new synthetic multi-object videos under one semantic convention, with 33.3M annotations over 58.3K videos and 862 classes. To evaluate it, we introduce CORO-Bench, comprising 2,154 real videos from nine datasets, with consistency metrics that score orientation and its change over time jointly. On CORO-Bench, CORO-V achieves state-of-the-art results, reducing the consistent median error by 11.6$^\\circ$ and increasing consistent accuracy by 17.1 points over the best baselines trained on the same data. It runs an order of magnitude faster than prior orientation models on frames with many objects. CORO-V is also useful for downstream tasks: given as text, its orientations improve the spatial reasoning of three frozen vision-language models by 11.5 points on average over Orient Anything V2 cues. Project page: https://coro-v.github.io",
-      "published": "2026-12-02",
-      "updated": "2026-12-02",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary_category": "cs.CV",
-      "links": {
-        "paper": "http://arxiv.org/abs/2612.04204v1",
-        "pdf": "https://arxiv.org/pdf/2612.04204v1"
-      },
-      "arxiv_id": "2612.04204v1",
-      "comment": "Project page: https://coro-v.github.io",
-      "journal_ref": "",
-      "has_code": true,
-      "relevance_score": 4.0,
-      "score_breakdown": {
-        "total_score": 4.0,
-        "field_match": {
-          "score": 0.0,
-          "matches": [],
-          "weight": 0.4
-        },
-        "venue_quality": {
-          "score": 5.0,
-          "venue": null,
-          "weight": 0.25
-        },
-        "citation_potential": {
-          "score": 8.0,
-          "weight": 0.15
-        },
-        "code_availability": {
-          "score": 10.0,
-          "has_code": true,
-          "weight": 0.1
-        },
-        "practicality": {
-          "score": 5.5,
-          "weight": 0.1
-        }
-      },
-      "ai_summaries": {
-        "short": "The orientations of objects in a video are not independent: the surrounding scene and the other objects provide cues about an object's orientation, and the way it changes over time provides another. Current orientation foundation models use neither cue: they estimate each object from a crop and relate at most two of its views. We introduce CORO-V (Consistent ORientations of Objects in Video), a mo...",
-        "key_contributions": [
-          "The orientations of objects in a video are not independent: the surrounding scene and the other objects provide cues about an object's orientation, and the way it changes over time provides another.",
-          "Current orientation foundation models use neither cue: they estimate each object from a crop and relate at most two of its views.",
-          "We introduce CORO-V (Consistent ORientations of Objects in Video), a model for multi-object orientation estimation in video that exploits both cues."
-        ],
-        "provider": "gemini"
-      }
-    },
-    {
-      "id": "2612.04174v1",
-      "title": "Fast and Adaptive Visual Memory for Video and World Models",
-      "authors": [
-        "Liyuan Zhu",
-        "Chao Liu",
-        "Julius Berner",
-        "Tao Sun",
-        "Ying Shen",
-        "Shengyu Huang",
-        "Tianye Li",
-        "Amrita Mazumdar",
-        "Rafał Karp",
-        "Enting Liu",
-        "Haithem Turki",
-        "Gordon Wetzstein",
-        "Iro Armeni",
-        "Shalini De Mello",
-        "Alex Trevithick"
-      ],
-      "abstract": "We present CodecMem, a fast (100+ fps) and adaptive codec for long-context video and world models. We introduce the first motion-compensated tubelet codec designed for generative video models: to encode an observation, it warps its own reconstruction of the previous frame with estimated flow and stores additional multi-scale tubelets only where this warping fails. We condition video models on this codec memory, which spans the whole history, in place of dense attention over every token of every past frame. On our benchmark that jointly tests retrieval, tracking, and spatial memory with up to 60 s of context, CodecMem ranks first among 12 compressed-memory baselines with 18$\\times$ fewer inference FLOPs than dense attention, surpassing it on tracking beyond the training length. It also learns the best long-context policy among world action models (WAMs) on RoboMME, enables in-context learning over multiple trials, and preserves subject consistency better than dense attention in long video generation at lower cost.",
-      "published": "2026-12-02",
-      "updated": "2026-12-02",
-      "categories": [
-        "cs.CV",
-        "cs.AI"
-      ],
-      "primary_category": "cs.CV",
-      "links": {
-        "paper": "http://arxiv.org/abs/2612.04174v1",
-        "pdf": "https://arxiv.org/pdf/2612.04174v1"
-      },
-      "arxiv_id": "2612.04174v1",
-      "comment": "Project Page: https://research.nvidia.com/labs/amri/projects/codecmem/",
-      "journal_ref": "",
-      "has_code": true,
-      "relevance_score": 4.0,
-      "score_breakdown": {
-        "total_score": 4.0,
-        "field_match": {
-          "score": 0.0,
-          "matches": [],
-          "weight": 0.4
-        },
-        "venue_quality": {
-          "score": 5.0,
-          "venue": null,
-          "weight": 0.25
-        },
-        "citation_potential": {
-          "score": 8.0,
-          "weight": 0.15
-        },
-        "code_availability": {
-          "score": 10.0,
-          "has_code": true,
-          "weight": 0.1
-        },
-        "practicality": {
-          "score": 5.5,
-          "weight": 0.1
-        }
-      },
-      "ai_summaries": {
-        "short": "We present CodecMem, a fast (100+ fps) and adaptive codec for long-context video and world models. We introduce the first motion-compensated tubelet codec designed for generative video models: to encode an observation, it warps its own reconstruction of the previous frame with estimated flow and stores additional multi-scale tubelets only where this warping fails. We condition video models on this...",
-        "key_contributions": [
-          "We present CodecMem, a fast (100+ fps) and adaptive codec for long-context video and world models.",
-          "We introduce the first motion-compensated tubelet codec designed for generative video models: to encode an observation, it warps its own reconstruction of the previous frame with estimated flow and stores additional multi-scale tubelets only where this warping fails.",
-          "We condition video models on this codec memory, which spans the whole history, in place of dense attention over every token of every past frame."
-        ],
-        "provider": "gemini"
-      }
-    },
-    {
-      "id": "2612.04347v1",
-      "title": "TTT-Drive: Test-Time Scene Memory for Feed-Forward Dynamic Urban Reconstruction",
-      "authors": [
-        "Duochao Shi",
-        "Weijie Wang",
-        "Donny Y. Chen",
-        "Huanyi Zheng",
-        "Jia-Wang Bian",
-        "Bohan Zhuang",
-        "Hao Chen",
-        "Chunhua Shen"
-      ],
-      "abstract": "Feed-forward reconstruction of urban driving scenes must aggregate synchronized multi-camera observations over long temporal horizons while preserving moving traffic participants. Existing methods often rely on global cross-view attention, whose quadratic cost becomes prohibitive for long driving clips. We present TTT-Drive, a local-to-global framework tailored to this structure: views synchronized at each timestep first exchange spatial evidence, and the resulting features are then aggregated into a TTT fast-weight memory. This hierarchy bounds explicit attention while enabling long-range temporal aggregation. To model motion, we separate static and dynamic Gaussians, propagate dynamic instances using object-motion cues, and apply dynamic-region and temporal-warp supervision. On long-horizon nuScenes and zero-shot Waymo and Argoverse 2 evaluations, TTT-Drive outperforms the evaluated baselines in full-image and dynamic-region quality while remaining feasible at horizons where several attention-based methods run out of memory. Our project page: https://aim-uofa.github.io/TTT-Drive/",
-      "published": "2026-12-02",
-      "updated": "2026-12-02",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary_category": "cs.CV",
-      "links": {
-        "paper": "http://arxiv.org/abs/2612.04347v1",
-        "pdf": "https://arxiv.org/pdf/2612.04347v1"
-      },
-      "arxiv_id": "2612.04347v1",
-      "comment": "Project page: https://aim-uofa.github.io/TTT-Drive/",
+      "arxiv_id": "2612.06298v1",
+      "comment": "The code is released at https://github.com/viiika/DDMD-V",
       "journal_ref": "",
       "has_code": true,
       "relevance_score": 3.95,
@@ -518,106 +393,37 @@
         }
       },
       "ai_summaries": {
-        "short": "Feed-forward reconstruction of urban driving scenes must aggregate synchronized multi-camera observations over long temporal horizons while preserving moving traffic participants. Existing methods often rely on global cross-view attention, whose quadratic cost becomes prohibitive for long driving clips. We present TTT-Drive, a local-to-global framework tailored to this structure: views synchronize...",
+        "short": "Discrete diffusion has emerged as a competitive paradigm for visual generation, yet high-quality generation still relies on repeated refinement steps, limiting its use in low-latency interactive video generation. Compressing this process into a single forward pass is particularly challenging for video, where tens of thousands of categorical variables must jointly establish coherent spatial structu...",
         "key_contributions": [
-          "Feed-forward reconstruction of urban driving scenes must aggregate synchronized multi-camera observations over long temporal horizons while preserving moving traffic participants.",
-          "Existing methods often rely on global cross-view attention, whose quadratic cost becomes prohibitive for long driving clips.",
-          "We present TTT-Drive, a local-to-global framework tailored to this structure: views synchronized at each timestep first exchange spatial evidence, and the resulting features are then aggregated into a TTT fast-weight memory."
+          "Discrete diffusion has emerged as a competitive paradigm for visual generation, yet high-quality generation still relies on repeated refinement steps, limiting its use in low-latency interactive video generation.",
+          "Compressing this process into a single forward pass is particularly challenging for video, where tens of thousands of categorical variables must jointly establish coherent spatial structure and temporal dynamics without subsequent correction.",
+          "In this work, we present DDMD-V, to our knowledge the first one-step distillation framework for uniform discrete diffusion video generation."
         ],
         "provider": "gemini"
       }
     },
     {
-      "id": "2612.04359v1",
-      "title": "WAMderer: Spatially Grounded World-Action Model for Coherent Traversals",
+      "id": "2612.06320v1",
+      "title": "EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture",
       "authors": [
-        "Siyoon Jin",
-        "Dahyun Chung",
-        "Deokhwa Kim",
-        "Kwonyoung Kim",
-        "Seungryong Kim",
-        "Somi Jeong"
+        "Wataru Ikeda",
+        "Ryosuke Hori",
+        "Mariko Isogawa",
+        "Vladislav Golyanik"
       ],
-      "abstract": "Imagining traversals from sparse egocentric observations and a goal image requires predicting where to move and what to see. Yet joint generation can produce camera trajectories that disagree with viewpoint changes in the video. We introduce WAMderer, a spatially grounded world-action generation framework that jointly models camera motion and visual observations using image-aligned camera-ray tokens and shared spatiotemporal positional encoding. To capture 3D scene structure, we further introduce an auxiliary depth branch predicting depth from shared features. We incorporate goal-relative supervision to encourage movement toward the destination, and develop a geometry-guided residual consistency loss to promote coherent visual predictions across viewpoints. We construct a CARLA traversal dataset with aligned RGB, depth, and camera poses, and evaluate video-action coherence by comparing predicted trajectories with motion recovered from generated videos. Experiments on synthetic and unseen real-world benchmarks demonstrate superior performance across most metrics. Our code will be publicly released.",
-      "published": "2026-12-02",
-      "updated": "2026-12-02",
+      "abstract": "Egocentric 3D human motion capture is a fundamental and challenging problem. While RGB-based methods achieve high accuracy under favorable conditions, they degrade during fast movements, low-light conditions and severe occlusions. Alternative visual sensors like event cameras offer high temporal resolution and illumination robustness; however, visual-only modalities remain inherently vulnerable to occluded or out-of-frame body parts. Conversely, inertial measurement units (IMUs) provide motion cues independent of visibility but lack spatial visual context. To address these limitations, we propose EvEgoIMU for a sensing setting that combines a body-facing monocular event camera with sparse body-worn IMUs for egocentric 3D full-body pose estimation. To the best of our knowledge, this is the first human motion capture setting to combine event and IMU sensing for this task. Our fusion architecture processes event streams and IMU measurements through dedicated encoders, converting heterogeneous data into spatiotemporal tokens. Joint queries with temporal cross-attention then aggregate these complementary cues using joint and time-dependent weights. For evaluation, we construct two real-world event and IMU motion capture datasets: EIHP-FastMotion, focusing on highly dynamic actions, and EIHP-Visibility, targeting severe occlusions and challenging illumination. On EIHP-FastMotion, EvEgoIMU reduces MPJPE relative to EventEgo3D++ and E-3DPSM by 8.4% and 22.1%, respectively. On EIHP-Visibility, it achieves a 49.9% MPJPE reduction over GlobalPose, while outperforming event-only and IMU-only variants under severe occlusions. Our project page is available at https://wataru823.github.io/EvEgoIMU/.",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
       "categories": [
         "cs.CV"
       ],
       "primary_category": "cs.CV",
       "links": {
-        "paper": "http://arxiv.org/abs/2612.04359v1",
-        "pdf": "https://arxiv.org/pdf/2612.04359v1"
+        "paper": "http://arxiv.org/abs/2612.06320v1",
+        "pdf": "https://arxiv.org/pdf/2612.06320v1"
       },
-      "arxiv_id": "2612.04359v1",
-      "comment": "Project Page : https://cvlab-kaist.github.io/WAMderer/",
-      "journal_ref": "",
-      "has_code": true,
-      "relevance_score": 3.9499999999999997,
-      "score_breakdown": {
-        "total_score": 3.95,
-        "field_match": {
-          "score": 0.0,
-          "matches": [],
-          "weight": 0.4
-        },
-        "venue_quality": {
-          "score": 5.0,
-          "venue": null,
-          "weight": 0.25
-        },
-        "citation_potential": {
-          "score": 7.0,
-          "weight": 0.15
-        },
-        "code_availability": {
-          "score": 10.0,
-          "has_code": true,
-          "weight": 0.1
-        },
-        "practicality": {
-          "score": 6.5,
-          "weight": 0.1
-        }
-      },
-      "ai_summaries": {
-        "short": "Imagining traversals from sparse egocentric observations and a goal image requires predicting where to move and what to see. Yet joint generation can produce camera trajectories that disagree with viewpoint changes in the video. We introduce WAMderer, a spatially grounded world-action generation framework that jointly models camera motion and visual observations using image-aligned camera-ray toke...",
-        "key_contributions": [
-          "Imagining traversals from sparse egocentric observations and a goal image requires predicting where to move and what to see.",
-          "Yet joint generation can produce camera trajectories that disagree with viewpoint changes in the video.",
-          "We introduce WAMderer, a spatially grounded world-action generation framework that jointly models camera motion and visual observations using image-aligned camera-ray tokens and shared spatiotemporal positional encoding."
-        ],
-        "provider": "gemini"
-      }
-    },
-    {
-      "id": "2612.04228v1",
-      "title": "Synchro: Learning a Unified Video World Model with View-Time Autoregression",
-      "authors": [
-        "Zun Wang",
-        "Yicong Hong",
-        "Chongjian Ge",
-        "Jialu Li",
-        "Sihui Ji",
-        "Yidong Huang",
-        "Hao Tan",
-        "Yang Zhou",
-        "Mohit Bansal"
-      ],
-      "abstract": "Single-player, multi-player, and source-video-based world exploration share a common challenge in modeling and managing observation context across views and time. We introduce Synchro, a video world model that unifies these settings through view-time autoregression. Synchro generates one video chunk of any view at a time, conditioned on a shared memory of all given and generated observations. This formulation facilitates joint learning of single- and multi-view generation, using shared context to maintain long-term consistency and cross-view synchronization. To support open-domain learning, we construct SyncOpenVid by re-rendering real-world videos into synchronized multi-view groups. We further introduce sparse view-time attention for efficient memory retrieval and marginal distribution matching distillation, which enables learning a many-view student from a two-view teacher. Together, these allow Synchro to generate up to four views in real time from open-domain images or videos over long rollouts, with only a 1.3B backbone. The same model also supports applications such as sparse-view and panorama-based exploration, joint first- and third-person generation, and out-of-sight dynamics. Synchro matches or outperforms recent models in memory consistency, cross-view synchronization, and camera control. Strong length extrapolation also emerges, as Synchro sustains consistent 60-second single-view rollouts despite training on clips of up to 20 seconds.",
-      "published": "2026-12-02",
-      "updated": "2026-12-02",
-      "categories": [
-        "cs.CV",
-        "cs.AI"
-      ],
-      "primary_category": "cs.CV",
-      "links": {
-        "paper": "http://arxiv.org/abs/2612.04228v1",
-        "pdf": "https://arxiv.org/pdf/2612.04228v1"
-      },
-      "arxiv_id": "2612.04228v1",
-      "comment": "32 pages, project website: https://synchro-world-model.github.io/",
+      "arxiv_id": "2612.06320v1",
+      "comment": "25 pages, 7 figures and 9 tables; project page: https://wataru823.github.io/EvEgoIMU/",
       "journal_ref": "",
       "has_code": true,
       "relevance_score": 3.9,
@@ -648,11 +454,211 @@
         }
       },
       "ai_summaries": {
-        "short": "Single-player, multi-player, and source-video-based world exploration share a common challenge in modeling and managing observation context across views and time. We introduce Synchro, a video world model that unifies these settings through view-time autoregression. Synchro generates one video chunk of any view at a time, conditioned on a shared memory of all given and generated observations. This...",
+        "short": "Egocentric 3D human motion capture is a fundamental and challenging problem. While RGB-based methods achieve high accuracy under favorable conditions, they degrade during fast movements, low-light conditions and severe occlusions. Alternative visual sensors like event cameras offer high temporal resolution and illumination robustness; however, visual-only modalities remain inherently vulnerable to...",
         "key_contributions": [
-          "Single-player, multi-player, and source-video-based world exploration share a common challenge in modeling and managing observation context across views and time.",
-          "We introduce Synchro, a video world model that unifies these settings through view-time autoregression.",
-          "Synchro generates one video chunk of any view at a time, conditioned on a shared memory of all given and generated observations."
+          "Egocentric 3D human motion capture is a fundamental and challenging problem.",
+          "While RGB-based methods achieve high accuracy under favorable conditions, they degrade during fast movements, low-light conditions and severe occlusions.",
+          "Alternative visual sensors like event cameras offer high temporal resolution and illumination robustness; however, visual-only modalities remain inherently vulnerable to occluded or out-of-frame body parts."
+        ],
+        "provider": "gemini"
+      }
+    },
+    {
+      "id": "2612.06280v1",
+      "title": "IPE: Inverse Physics Engine for Video",
+      "authors": [
+        "Nuo Chen",
+        "Bangya Liu",
+        "Jian Zhang",
+        "Guandao Yang",
+        "Wuyang Chen",
+        "Atlas Wang",
+        "Leonidas Guibas",
+        "Gordon Wetzstein",
+        "Zhiwen Fan"
+      ],
+      "abstract": "We present IPE (Inverse Physics Engine), a feed-forward network that recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos without fitting a simulator to each scene. While static visual cues merely bound an attribute within a plausible interval, pinpointing its exact value requires analyzing how that attribute shapes object dynamics across frames. Accordingly, IPE formulates estimation via Bayesian fusion in a shared latent space, computing the per-cell product of an appearance prior and a kinematic likelihood to yield a dense posterior. To ensure the kinematic likelihood extracts physical properties exclusively from motion, we introduce counterfactual mid-training, which adapts a pretrained video generator on counterfactual groups of simulated clips sharing an identical initial frame while varying a single attribute. Because both the appearance prior and the kinematic likelihood predict their own variance, the resulting posterior naturally weights each cue by its precision and handles scenes both with and without physical interaction. IPE outperforms the strongest closed-source baseline GPT-6 Astra across most real-world video benchmarks.",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary_category": "cs.CV",
+      "links": {
+        "paper": "http://arxiv.org/abs/2612.06280v1",
+        "pdf": "https://arxiv.org/pdf/2612.06280v1"
+      },
+      "arxiv_id": "2612.06280v1",
+      "comment": "26 pages. Project page: https://inverse-physics-engine.github.io/ Code: https://github.com/phai-lab/IPE",
+      "journal_ref": "",
+      "has_code": true,
+      "relevance_score": 3.9,
+      "score_breakdown": {
+        "total_score": 3.9,
+        "field_match": {
+          "score": 0.0,
+          "matches": [],
+          "weight": 0.4
+        },
+        "venue_quality": {
+          "score": 5.0,
+          "venue": null,
+          "weight": 0.25
+        },
+        "citation_potential": {
+          "score": 7.0,
+          "weight": 0.15
+        },
+        "code_availability": {
+          "score": 10.0,
+          "has_code": true,
+          "weight": 0.1
+        },
+        "practicality": {
+          "score": 6.0,
+          "weight": 0.1
+        }
+      },
+      "ai_summaries": {
+        "short": "We present IPE (Inverse Physics Engine), a feed-forward network that recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos without fitting a simulator to each scene. While static visual cues merely bound an attribute within a plausible interval, pinpointing its exact value requires analyzing how that attribute shapes object dynamics across frames. Acco...",
+        "key_contributions": [
+          "We present IPE (Inverse Physics Engine), a feed-forward network that recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos without fitting a simulator to each scene.",
+          "While static visual cues merely bound an attribute within a plausible interval, pinpointing its exact value requires analyzing how that attribute shapes object dynamics across frames.",
+          "Accordingly, IPE formulates estimation via Bayesian fusion in a shared latent space, computing the per-cell product of an appearance prior and a kinematic likelihood to yield a dense posterior."
+        ],
+        "provider": "gemini"
+      }
+    },
+    {
+      "id": "2612.06316v1",
+      "title": "LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers",
+      "authors": [
+        "Haodi Weng",
+        "Bohan Li",
+        "Tong Zhao",
+        "Dongcheng Luo",
+        "Zhenxin Diao",
+        "Xiwu Chen",
+        "Feiyang Tan",
+        "Hangning Zhou",
+        "Hao Zhao"
+      ],
+      "abstract": "End-to-end autonomous driving increasingly relies on Transformer architectures, yet their growing parameter count and inference cost remain major obstacles to real-time deployment. We investigate whether looped Transformers, which reuse a small set of blocks across computation steps, can reduce model size and inference cost without sacrificing driving performance. Taking a strong Transformer-based driving architecture as our testbed, we systematically introduce looping into its perception, trajectory generation, and trajectory scoring modules. We find that looping is effective for perception and trajectory generation, reducing model size and computation while retaining competitive driving performance. Surprisingly, the same strategy does not help the trajectory scorer and slightly lowers driving performance. This asymmetry may reflect the nature of the underlying computation: perception and trajectory generation iteratively refine representations, whereas scoring involves several different judgments that a single shared block may not serve equally well. We further find that directly adapting a pretrained vision backbone to a looped architecture yields worse driving performance than distilling it first. We therefore adopt a two-stage training strategy: first distilling pretrained DINOv2 features into the looped encoder, then adapting it to driving with lightweight LoRA parameters while keeping the distilled backbone frozen. Together, these findings lead to LoopDrive, a compact end-to-end driving architecture with selectively looped Transformers that achieves a better model-size-compute-performance trade-off. Beyond model compression, our study reveals that the benefit of looping depends on each module's computational role, providing a practical principle for designing compact autonomous driving models.",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "categories": [
+        "cs.CV",
+        "cs.RO"
+      ],
+      "primary_category": "cs.CV",
+      "links": {
+        "paper": "http://arxiv.org/abs/2612.06316v1",
+        "pdf": "https://arxiv.org/pdf/2612.06316v1"
+      },
+      "arxiv_id": "2612.06316v1",
+      "comment": "Project page: https://victorvv-1024.github.io/LoopDrive/ Code: https://github.com/AFARI-Research/LoopDrive",
+      "journal_ref": "",
+      "has_code": true,
+      "relevance_score": 3.8499999999999996,
+      "score_breakdown": {
+        "total_score": 3.85,
+        "field_match": {
+          "score": 0.0,
+          "matches": [],
+          "weight": 0.4
+        },
+        "venue_quality": {
+          "score": 5.0,
+          "venue": null,
+          "weight": 0.25
+        },
+        "citation_potential": {
+          "score": 7.0,
+          "weight": 0.15
+        },
+        "code_availability": {
+          "score": 10.0,
+          "has_code": true,
+          "weight": 0.1
+        },
+        "practicality": {
+          "score": 5.5,
+          "weight": 0.1
+        }
+      },
+      "ai_summaries": {
+        "short": "End-to-end autonomous driving increasingly relies on Transformer architectures, yet their growing parameter count and inference cost remain major obstacles to real-time deployment. We investigate whether looped Transformers, which reuse a small set of blocks across computation steps, can reduce model size and inference cost without sacrificing driving performance. Taking a strong Transformer-based...",
+        "key_contributions": [
+          "End-to-end autonomous driving increasingly relies on Transformer architectures, yet their growing parameter count and inference cost remain major obstacles to real-time deployment.",
+          "We investigate whether looped Transformers, which reuse a small set of blocks across computation steps, can reduce model size and inference cost without sacrificing driving performance.",
+          "Taking a strong Transformer-based driving architecture as our testbed, we systematically introduce looping into its perception, trajectory generation, and trajectory scoring modules."
+        ],
+        "provider": "gemini"
+      }
+    },
+    {
+      "id": "2612.06133v1",
+      "title": "S$^2$Mem: From Sparse Cues to Decision-Relevant Memory in Vision-Language-Action Models",
+      "authors": [
+        "Jiahang Bai",
+        "Leyang Wang",
+        "Zixuan Huang",
+        "Wenxuan Guo",
+        "Xutao Sun",
+        "Kaixi Ying",
+        "Xiaowen Qin",
+        "Ze Chen",
+        "Erjin Zhou",
+        "Yixing Gao"
+      ],
+      "abstract": "Memory-augmented Vision-Language-Action (VLA) models hold strong promise for long-horizon robotic manipulation, yet their effectiveness remains limited by dual sparsity: (1) decisive visual cues are fleeting during execution, and (2) most demonstrated actions are predictable from the current view alone, causing standard action fine-tuning to erode historical readout and action reliance. To tackle this dual-sparsity challenge, we propose S$^2$Mem, a memory framework that enables VLA policies to retain, interpret, and actively act upon past visual evidence. Specifically, S$^2$Mem addresses this challenge through three key designs: (1) Multi-Scale Event Memory, which combines a recent visual window, discrete cosine transform (DCT)-encoded proprioceptive history, and a dynamic keyframe bank to retain critical frames at eviction using visual cues and retrospective motion; (2) Representation-Preserving Adaptation, which constrains Vision-Language Model (VLM) updates via Low-Rank Adaptation (LoRA) while fully adapting the action expert to preserve historical readout without auxiliary visual question answering (VQA) or subtask text supervision; and (3) Masked Past-Event Reconstruction, which trains memory queries to recover frozen DINOv2 features of masked historical events to compensate for sparse action supervision. Among the compared methods, S$^2$Mem achieves state-of-the-art performance, with success rates of 96.3% on RoboTwin-MeM, where it outperforms EventVLA by 21.1 percentage points (pp), as well as 85.3% on RMBench (+17.5 pp) and 80.9% across seven real-world settings on two bimanual platforms (+41.4 pp). Furthermore, counterfactual visual-history interventions yield 92.0% target-switch accuracy, confirming closed-loop reliance on past visual evidence.",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "categories": [
+        "cs.AI"
+      ],
+      "primary_category": "cs.AI",
+      "links": {
+        "paper": "http://arxiv.org/abs/2612.06133v1",
+        "pdf": "https://arxiv.org/pdf/2612.06133v1"
+      },
+      "arxiv_id": "2612.06133v1",
+      "comment": "Project page: https://jiahangbai.github.io/S2Mem/",
+      "journal_ref": "",
+      "has_code": true,
+      "relevance_score": 3.8499999999999996,
+      "score_breakdown": {
+        "total_score": 3.85,
+        "field_match": {
+          "score": 0.0,
+          "matches": [],
+          "weight": 0.4
+        },
+        "venue_quality": {
+          "score": 5.0,
+          "venue": null,
+          "weight": 0.25
+        },
+        "citation_potential": {
+          "score": 7.0,
+          "weight": 0.15
+        },
+        "code_availability": {
+          "score": 10.0,
+          "has_code": true,
+          "weight": 0.1
+        },
+        "practicality": {
+          "score": 5.5,
+          "weight": 0.1
+        }
+      },
+      "ai_summaries": {
+        "short": "Memory-augmented Vision-Language-Action (VLA) models hold strong promise for long-horizon robotic manipulation, yet their effectiveness remains limited by dual sparsity: (1) decisive visual cues are fleeting during execution, and (2) most demonstrated actions are predictable from the current view alone, causing standard action fine-tuning to erode historical readout and action reliance. To tackle ...",
+        "key_contributions": [
+          "Memory-augmented Vision-Language-Action (VLA) models hold strong promise for long-horizon robotic manipulation, yet their effectiveness remains limited by dual sparsity: (1) decisive visual cues are fleeting during execution, and (2) most demonstrated actions are predictable from the current view alone, causing standard action fine-tuning to erode historical readout and action reliance.",
+          "To tackle this dual-sparsity challenge, we propose S$^2$Mem, a memory framework that enables VLA policies to retain, interpret, and actively act upon past visual evidence.",
+          "Specifically, S$^2$Mem addresses this challenge through three key designs: (1) Multi-Scale Event Memory, which combines a recent visual window, discrete cosine transform (DCT)-encoded proprioceptive history, and a dynamic keyframe bank to retain critical frames at eviction using visual cues and retrospective motion; (2) Representation-Preserving Adaptation, which constrains Vision-Language Model (VLM) updates via Low-Rank Adaptation (LoRA) while fully adapting the action expert to preserve historical readout without auxiliary visual question answering (VQA) or subtask text supervision; and (3) Masked Past-Event Reconstruction, which trains memory queries to recover frozen DINOv2 features of masked historical events to compensate for sparse action supervision."
         ],
         "provider": "gemini"
       }

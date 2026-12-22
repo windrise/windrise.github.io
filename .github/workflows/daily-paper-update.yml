@@ -1,105 +1,172 @@
-name: Daily Paper Update
+name: 3DIC Daily Paper
 
 on:
   schedule:
-    - cron: '0 0 * * *'  # Run daily at midnight UTC (8 AM Beijing time)
-  workflow_dispatch:  # Allow manual trigger
+    - cron: '0 0 * * *' # 08:00 Asia/Shanghai; same slot as the retired general feed
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Discover only (free), review (Vertex, no issue), or publish
+        type: choice
+        options: [discover, review, publish]
+        default: discover
+  pull_request:
+    paths:
+      - '.github/workflows/daily-paper-update.yml'
+      - 'scripts/daily_3dic.py'
+      - 'tests/test_daily_3dic.py'
 
-permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+permissions: {}
+concurrency:
+  group: daily-3dic-${{ github.event.pull_request.number || 'main' }}
+  cancel-in-progress: false
 
 jobs:
-  fetch-and-process-papers:
+  paused:
+    if: github.event_name == 'schedule' && vars.DAILY_3DIC_ENABLED != 'true'
     runs-on: ubuntu-latest
-
+    timeout-minutes: 1
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - run: echo "3DIC Daily Paper paused until DAILY_3DIC_ENABLED=true; no discovery, billing or issue."
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+  tests:
+    if: github.event_name != 'schedule' || vars.DAILY_3DIC_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          python-version: '3.10'
-          cache: 'pip'
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/daily_3dic.py
+            tests/test_daily_3dic.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -m unittest discover -s tests -p test_daily_3dic.py -v
 
-      - name: Install dependencies
-        run: |
-          pip install -r scripts/requirements.txt
-
-      - name: Step 1 - Fetch papers from arXiv
-        run: |
-          echo "🔍 Fetching latest papers from arXiv..."
-          python scripts/arxiv_scraper.py --max-results 100 --days 7
-
-      - name: Step 2 - Filter and rank papers
-        run: |
-          echo "🎯 Filtering and ranking papers..."
-          python scripts/smart_filter.py --top-n 10
-
-      - name: Step 3 - Generate AI summaries
+  discover:
+    needs: tests
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      count: ${{ steps.find.outputs.count }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/daily_3dic.py
+          sparse-checkout-cone-mode: false
+      - id: find
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
-        run: |
-          echo "🤖 Generating AI summaries (multi-API support)..."
-          python scripts/generate_summaries_multi.py
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/daily_3dic.py discover --out candidates.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: daily-3dic-candidates
+          path: candidates.json
+          retention-days: 2
+          overwrite: true
+          if-no-files-found: error
 
-      - name: Step 4 - Generate mindmaps
-        run: |
-          echo "🧠 Generating mindmaps..."
-          python scripts/generate_mindmap.py
-
-      - name: Step 5 - Generate audio
-        run: |
-          echo "🔊 Generating audio files..."
-          python scripts/generate_audio.py
-
-      - name: Step 6 - Create review issue
+  review:
+    needs: discover
+    # No provider is called for manual discovery, no candidates, PRs, or before opt-in.
+    if: >-
+      needs.discover.outputs.count != '0' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.mode != 'discover') ||
+       (github.event_name == 'schedule' && vars.DAILY_3DIC_ENABLED == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: daily-paper-vertex
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      count: ${{ steps.infer.outputs.count }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/daily_3dic.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: daily-3dic-candidates
+          path: inputs
+      - id: config
+        name: Validate chosen authentication method
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODE: ${{ vars.DAILY_3DIC_VERTEX_AUTH || 'wif' }}
+          PROJECT: ${{ vars.DAILY_3DIC_VERTEX_PROJECT }}
+          PROVIDER: ${{ vars.DAILY_3DIC_WIF_PROVIDER }}
+          ACCOUNT: ${{ vars.DAILY_3DIC_SERVICE_ACCOUNT }}
         run: |
-          echo "📋 Creating review issue..."
-          python scripts/create_review_issue.py
+          test -n "$PROJECT" || { echo "::error::Set DAILY_3DIC_VERTEX_PROJECT"; exit 1; }
+          case "$MODE" in
+            wif) test -n "$PROVIDER" && test -n "$ACCOUNT" || { echo "::error::Configure WIF provider and service account"; exit 1; };;
+            json) ;;
+            *) echo "::error::Unknown DAILY_3DIC_VERTEX_AUTH"; exit 1;;
+          esac
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+      - name: Authenticate with short-lived GitHub identity
+        if: steps.config.outputs.mode == 'wif'
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          project_id: ${{ vars.DAILY_3DIC_VERTEX_PROJECT }}
+          workload_identity_provider: ${{ vars.DAILY_3DIC_WIF_PROVIDER }}
+          service_account: ${{ vars.DAILY_3DIC_SERVICE_ACCOUNT }}
+      - name: Authenticate with protected environment secret (explicit fallback only)
+        if: steps.config.outputs.mode == 'json'
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          project_id: ${{ vars.DAILY_3DIC_VERTEX_PROJECT }}
+          credentials_json: ${{ secrets.DAILY_3DIC_VERTEX_JSON }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+      - id: infer
+        env:
+          VERTEX_PROJECT_ID: ${{ vars.DAILY_3DIC_VERTEX_PROJECT }}
+          VERTEX_MODEL: ${{ vars.DAILY_3DIC_VERTEX_MODEL || 'gemini-4-hydrogen' }}
+        run: |
+          token="$(gcloud auth print-access-token --quiet)"
+          echo "::add-mask::$token"
+          VERTEX_TOKEN="$token" python3 scripts/daily_3dic.py review --input inputs/candidates.json --out digest.json
+          python3 scripts/daily_3dic.py render --input digest.json > digest.md
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: daily-3dic-review
+          path: |
+            digest.json
+            digest.md
+          retention-days: 7
+          overwrite: true
+          if-no-files-found: error
 
-      - name: Check for changes
-        id: check_changes
-        run: |
-          if [[ `git status --porcelain` ]]; then
-            echo "has_changes=true" >> $GITHUB_OUTPUT
-          else
-            echo "has_changes=false" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Commit and push if there are changes
-        if: steps.check_changes.outputs.has_changes == 'true'
-        run: |
-          git config user.name "Paper Bot"
-          git config user.email "paper-bot@users.noreply.github.com"
-          git add data/papers/pending/ static/mindmaps/ static/audio/
-          git commit -m "🤖 Daily paper update $(date +%Y-%m-%d)"
-          # Pull latest changes and rebase to avoid conflicts
-          git pull --rebase origin main || true
-          # Retry push up to 3 times with exponential backoff
-          for i in {1..3}; do
-            if git push origin main; then
-              echo "✅ Successfully pushed changes"
-              exit 0
-            fi
-            echo "⚠️ Push failed, retrying in $((2**i)) seconds..."
-            sleep $((2**i))
-            git pull --rebase origin main || true
-          done
-          echo "❌ Failed to push after 3 attempts"
-          exit 1
-
-      - name: Summary
-        run: |
-          echo "✅ Daily paper update complete!"
-          echo "📊 Check the new issue for papers to review"
+  publish:
+    needs: review
+    if: >-
+      needs.review.outputs.count != '0' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/daily_3dic.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: daily-3dic-review
+          path: reviewed
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/daily_3dic.py publish --input reviewed/digest.json

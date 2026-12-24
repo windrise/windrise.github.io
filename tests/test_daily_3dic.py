@@ -79,6 +79,81 @@ class TestDaily(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,"incomplete"):
             d.review(bundle([record()],["arXiv"]),lambda _:{"selected":[]})
 
+    def test_get_retry_and_post_not_retried(self):
+        url="https://export.arxiv.org/api/query"
+        response=Mock()
+        response.__enter__=Mock(return_value=response)
+        response.__exit__=Mock(return_value=False)
+        response.read.return_value=b"ok"
+        retry=d.error.HTTPError(url,503,"unavailable",{"Retry-After":"4"},None)
+        with patch.object(d.request,"urlopen",side_effect=[retry,TimeoutError(),response]) as net, \
+                patch.object(d.time,"sleep") as delay:
+            self.assertEqual(d.read_url(url),b"ok")
+            self.assertEqual(net.call_count,3)
+            self.assertEqual([x.args[0] for x in delay.call_args_list],[4,12])
+        with patch.object(d.request,"urlopen",side_effect=retry) as net, patch.object(d.time,"sleep") as delay:
+            with self.assertRaisesRegex(RuntimeError,"HTTP 503"):
+                d.read_url(url,payload={"x":1})
+            net.assert_called_once()
+            delay.assert_not_called()
+        longwait=d.error.HTTPError(url,429,"limited",{"Retry-After":"120"},None)
+        with patch.object(d.request,"urlopen",side_effect=longwait) as net, patch.object(d.time,"sleep") as delay:
+            with self.assertRaisesRegex(RuntimeError,"HTTP 429"):
+                d.read_url(url)
+            net.assert_called_once()
+            delay.assert_not_called()
+
+    def test_datacite_fallback_uses_submitted_date_and_dedupes(self):
+        def entry(i, submitted, doi=None):
+            p=record(i)
+            return {"id":doi or ("10.48550/arxiv."+p["arxiv"]), "attributes":{
+                "titles":[{"title":p["title"]}], "descriptions":[{"descriptionType":"Abstract","description":p["abstract"]}],
+                "dates":[{"date":DAY.isoformat(),"dateType":"Updated"},
+                         {"date":submitted,"dateType":"Submitted","dateInformation":"v1"}]}}
+        rows=[entry(1,DAY.isoformat()+"T01:00:00Z"),entry(2,(DAY-timedelta(days=8)).isoformat()),
+              entry(3,DAY.isoformat(),"10.1234/unrelated"),entry(4,"unknown")]
+        with patch.object(d,"read_url",return_value=json.dumps({"data":rows})) as net:
+            p=list(d.datacite_arxiv_papers(DAY-timedelta(days=6),DAY))
+        self.assertEqual([(x["arxiv"],x["published"]) for x in p],[("2612.00001",DAY.isoformat())])
+        self.assertEqual(d.shortlist(p,d.identities(record()),DAY),[])
+        self.assertEqual(len(d.shortlist([record(),*p],set(),DAY)),1)
+        self.assertIn("api.datacite.org/dois?",net.call_args.args[0])
+
+    def test_fallback_is_partial_not_verified_empty(self):
+        with patch.object(d,"arxiv_papers",side_effect=RuntimeError("export.arxiv.org: HTTP 503")), \
+             patch.object(d,"crossref_papers",return_value=[]), \
+             patch.object(d,"datacite_arxiv_papers",return_value=[record()]) as alternate:
+            data,failed=d.fetch_sources(DAY)
+            self.assertEqual(failed,["arXiv"])
+            self.assertEqual(len(data),1)
+            alternate.assert_called_once()
+            selected=d.review(bundle(data,failed),lambda _ : {"selected":[result()]})
+            self.assertIn("检索不完整",d.render(selected))
+        with patch.object(d,"arxiv_papers",side_effect=RuntimeError("x")), \
+             patch.object(d,"crossref_papers",side_effect=RuntimeError("x")), \
+             patch.object(d,"datacite_arxiv_papers",side_effect=RuntimeError("x")):
+            with self.assertRaisesRegex(RuntimeError,"All discovery"):
+                d.fetch_sources(DAY)
+
+    def test_partial_no_candidates_deferred_no_model_no_post(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp); output=p/"out.json"; env=p/"outputs"; summary=p/"summary"
+            with patch.dict(os.environ,{"GITHUB_OUTPUT":str(env),"GITHUB_STEP_SUMMARY":str(summary)}), \
+                 patch.object(d,"collect",side_effect=d.IncompleteDiscovery(["arXiv"])), \
+                 patch.object(d,"vertex") as model,patch.object(d,"read_url") as net:
+                with patch.object(sys,"argv",["daily_3dic","discover","--out",str(output)]), redirect_stdout(io.StringIO()) as result_out:
+                    d.main()
+                got=json.loads(output.read_text())
+                self.assertEqual(got["status"],"deferred")
+                self.assertEqual(got["unavailable"],["arXiv"])
+                self.assertEqual(got["items"],[])
+                self.assertIn("status=deferred",env.read_text())
+                self.assertIn("not a verified empty day",result_out.getvalue())
+                self.assertIn("deferred",summary.read_text())
+                d.publish(got)
+                model.assert_not_called()
+                net.assert_not_called()
+
     def test_zero_calls_for_empty(self):
         model=Mock()
         self.assertEqual(d.review(bundle([]),model)["items"],[])
@@ -159,3 +234,4 @@ class TestDaily(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -2,6 +2,7 @@
 """3DIC Daily Paper: discover -> review -> publish. Stdlib only, no stale cache."""
 import argparse
 from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import hashlib
 import html
 import json
@@ -70,20 +71,41 @@ def read_url(url, headers=None, payload=None, limit=4_000_000):
     body = None if payload is None else json.dumps(payload, ensure_ascii=False).encode()
     merged = {"User-Agent":"3DIC-Daily-Paper/1.0 (https://github.com/windrise/windrise.github.io)",
               **({"Content-Type":"application/json"} if body else {}), **(headers or {})}
-    # Never retry an ambiguous POST, including a paid request or issue creation.
-    for attempt in range(2):
+    # Bounded GET retries for transient failures only. A potentially charged POST
+    # or issue creation is attempted exactly once, even after a timeout.
+    host = parse.urlsplit(url).hostname
+    discovery_host = host in {"export.arxiv.org", "api.crossref.org", "api.datacite.org"}
+    attempts = 1 if body is not None else (3 if host == "export.arxiv.org" else 2)
+    for attempt in range(attempts):
         try:
-            with request.urlopen(request.Request(url, data=body, headers=merged), timeout=40) as r:
+            timeout = 20 if discovery_host else 40
+            with request.urlopen(request.Request(url, data=body, headers=merged), timeout=timeout) as r:
                 data = r.read(limit + 1)
                 if len(data) > limit:
                     raise ValueError("upstream response exceeds limit")
                 return data
         except error.HTTPError as exc:
-            retry = exc.headers.get("Retry-After", "4")
-            if body is None and not attempt and exc.code in (429, 502, 503, 504) and retry.isdigit() and int(retry) <= 45:
-                time.sleep(max(3, int(retry)))
+            retry = exc.headers.get("Retry-After")
+            wait = 4 * (3 ** attempt)
+            if retry:
+                try:
+                    wait = int(retry)
+                except ValueError:
+                    try:
+                        wait = max(0, (parsedate_to_datetime(retry) - datetime.now(timezone.utc)).total_seconds())
+                    except (ValueError, TypeError, OverflowError):
+                        wait = 46  # invalid instruction: don't retry immediately
+            if (attempt + 1 < attempts and exc.code in (408, 429, 500, 502, 503, 504)
+                    and 0 <= wait <= (20 if discovery_host else 45)):
+                time.sleep(max(3, wait))
                 continue
-            raise RuntimeError(f"{parse.urlsplit(url).hostname}: HTTP {exc.code}") from None
+            raise RuntimeError(f"{host}: HTTP {exc.code}") from None
+        except (OSError, error.URLError) as exc:
+            if attempt + 1 < attempts:
+                time.sleep(4 * (3 ** attempt))
+                continue
+            raise RuntimeError(f"{host}: network {type(exc).__name__}") from None
+
 
 def arxiv_papers(start, end):
     terms = " OR ".join('all:"' + term + '"' for term in QUERY_TERMS)
@@ -104,6 +126,41 @@ def arxiv_papers(start, end):
                        abstract=clean_abstract(val("a:summary")), published=val("a:published")[:10],
                        venue="arXiv（预印本）", source="arXiv")
 
+def datacite_arxiv_papers(start, end):
+    """Independent, no-key DOI metadata supplement, not proof of arXiv coverage."""
+    terms = " OR ".join('"' + term + '"' for term in QUERY_TERMS)
+    # Registration is not publication. Include the next UTC date to account for
+    # indexing/time-zone delay, then require actual v1 submission within window.
+    query = (f"prefix:10.48550 AND created:[{start} TO {end + timedelta(days=1)}] "
+             f"AND (titles.title:({terms}) OR descriptions.description:({terms}))")
+    params = {"query":query, "page[size]":80, "disable-facets":"true", "sort":"-created"}
+    payload = json.loads(read_url("https://api.datacite.org/dois?" + parse.urlencode(params)))
+    rows = payload["data"]
+    if not isinstance(rows, list):
+        raise ValueError("invalid DataCite response")
+    for row in rows:
+        a = row["attributes"]
+        doi = str(a.get("doi") or row.get("id") or "").lower()
+        m = re.fullmatch(r"10\.48550/arxiv\.(" + ARXIV + r")", doi)
+        if not m:
+            continue
+        first = next((str(x.get("date") or "")[:10] for x in a.get("dates",[])
+                      if x.get("dateType") == "Submitted" and x.get("dateInformation") in (None, "", "v1")), "")
+        try:
+            submitted = date.fromisoformat(first)
+        except ValueError:
+            continue
+        if not start <= submitted <= end:
+            continue
+        title = next((x.get("title") for x in a.get("titles", []) if x.get("title")), "")
+        abstract = next((x.get("description") for x in a.get("descriptions", [])
+                         if x.get("descriptionType") == "Abstract"), "")
+        if title and abstract:
+            yield dict(arxiv=m[1], doi=doi, title=clean_abstract(title)[:400],
+                       abstract=clean_abstract(abstract), published=first,
+                       venue="arXiv（预印本）", source="DataCite/arXiv DOI")
+
+
 def crossref_papers(start, end):
     for term in ("3D integrated circuit chiplet", "face-to-face hybrid bonding semiconductor",
                  "3D stacked chiplet thermal power delivery"):
@@ -123,16 +180,31 @@ def crossref_papers(start, end):
 
 def fetch_sources(today, fetchers=None):
     start = today - timedelta(days=WINDOW - 1)
+    default = fetchers is None
+    fetchers = fetchers if fetchers is not None else {"arXiv":arxiv_papers, "Crossref":crossref_papers}
     papers, failed = [], []
-    for name, func in (fetchers or {"arXiv":arxiv_papers, "Crossref":crossref_papers}).items():
+    succeeded = 0
+    def run(name, func):
+        nonlocal succeeded
         try:
-            papers += list(func(start, today))
+            papers.extend(list(func(start, today)))
+            succeeded += 1
         except (OSError, RuntimeError, ValueError, KeyError, TypeError, ET.ParseError) as exc:
             failed.append(name)
-            print(f"{name}: coverage unavailable ({type(exc).__name__}); no cached results reused.", file=sys.stderr)
-    if len(failed) == len(fetchers or {"arXiv":1, "Crossref":1}):
+            # Only our own host/status messages or exception type; do not
+            # expose headers, tokens, URLs or untrusted upstream bodies.
+            detail = str(exc) if isinstance(exc, RuntimeError) and re.fullmatch(
+                    r"[a-z0-9.-]+: (?:HTTP [0-9]{3}|network [A-Za-z]+)", str(exc)) else type(exc).__name__
+            print(f"{name}: coverage unavailable ({detail}); no cached results reused.", file=sys.stderr)
+    for name, func in fetchers.items():
+        run(name, func)
+    if default and "arXiv" in failed:
+        print("arXiv unavailable; trying public DataCite DOI metadata (partial coverage).", file=sys.stderr)
+        run("DataCite", datacite_arxiv_papers)
+    if not succeeded:
         raise RuntimeError("All discovery sources failed; not an empty day.")
     return papers, failed
+
 
 def shortlist(papers, seen, today):
     start = today - timedelta(days=WINDOW - 1)
@@ -209,9 +281,14 @@ def load_history(today):
 def daily_title(today):
     return PREFIX + today.isoformat()
 
+class IncompleteDiscovery(RuntimeError):
+    def __init__(self, failed):
+        self.failed = list(failed)
+        super().__init__("Partial discovery with no qualifying new papers; coverage incomplete, not a verified empty day.")
+
 def check_empty(items, failed):
     if not items and failed:
-        raise RuntimeError("Partial discovery with no qualifying new papers; coverage incomplete, not a verified empty day.")
+        raise IncompleteDiscovery(failed)
 
 def collect(today):
     seen, titles = load_history(today)
@@ -314,6 +391,9 @@ def render(bundle):
     return "\n".join(lines) + "\n"
 
 def publish(bundle):
+    if bundle.get("status") == "deferred" or (not bundle["items"] and bundle["unavailable"]):
+        print("Discovery deferred: incomplete source coverage; no issue.")
+        return
     if not bundle["items"]:
         print("No new papers; no issue.")
         return
@@ -334,27 +414,44 @@ def main():
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
     today = datetime.now(timezone(timedelta(hours=8))).date()
-    if args.stage == "discover":
-        bundle = collect(today)
-    else:
-        if not args.input:
-            ap.error("--input required")
-        bundle = json.loads(args.input.read_text(encoding="utf-8"))
-        if args.stage == "review":
-            bundle = review(bundle)
-        elif args.stage == "publish":
-            publish(bundle)
-            return
-        elif args.stage == "render":
-            print(render(bundle) if bundle["items"] else "无新论文，不创建 Issue。")
-            return
+    try:
+        if args.stage == "discover":
+            bundle = collect(today)
+        else:
+            if not args.input:
+                ap.error("--input required")
+            bundle = json.loads(args.input.read_text(encoding="utf-8"))
+            if args.stage == "review":
+                if bundle.get("status") != "deferred":
+                    bundle = review(bundle)
+            elif args.stage == "publish":
+                publish(bundle)
+                return
+            elif args.stage == "render":
+                if bundle.get("status") == "deferred" or (not bundle["items"] and bundle["unavailable"]):
+                    print("检索覆盖不完整，本期暂缓出刊；不能判定无新论文。")
+                else:
+                    print(render(bundle) if bundle["items"] else "无新论文，不创建 Issue。")
+                return
+    except IncompleteDiscovery as exc:
+        day = bundle["date"] if args.stage == "review" else today.isoformat()
+        bundle = {"date":day, "items":[], "unavailable":exc.failed, "status":"deferred"}
+    if bundle.get("status") == "deferred":
+        print("::warning::Incomplete discovery: edition deferred, not a verified empty day.")
+        if os.getenv("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                print("### 3DIC Daily Paper: deferred\nIncomplete source coverage: "
+                      + ", ".join(bundle["unavailable"])
+                      + ". No issue; retry with the overlapping window on the next run.", file=summary)
     if not args.out:
         ap.error("--out required")
     args.out.write_text(json.dumps(bundle,ensure_ascii=False),encoding="utf-8")
-    print(f"{args.stage}: {len(bundle['items'])} paper(s)")
+    print(f"{args.stage}: {len(bundle['items'])} paper(s); status={bundle.get('status', 'ok')}")
     if os.getenv("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as output:
             print("count=" + str(len(bundle["items"])), file=output)
+            print("status=" + bundle.get("status", "ok"), file=output)
 
 if __name__ == "__main__":
     main()
+
